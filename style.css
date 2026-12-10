@@ -27,15 +27,15 @@ nav a,.brand span{white-space:nowrap}
 nav a{text-decoration:none;color:rgba(255,255,255,.85);font-size:.85rem;padding-bottom:.2rem;border-bottom:1px solid transparent}
 nav a:hover,nav a.on{color:#fff;border-color:var(--gold-l)}
 
-.hero{position:relative;min-height:74vh;display:grid;grid-template-rows:1fr auto;color:var(--cream);overflow:hidden}
-.hero.short{min-height:48vh;grid-template-rows:1fr}
+section.hero{position:relative;min-height:0;padding:0;display:grid;grid-template-rows:1fr auto;color:var(--cream);overflow:hidden}
+section.hero.short{min-height:34vh;grid-template-rows:1fr}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,15,24,.72) 0%,rgba(63,15,24,.45) 45%,rgba(63,15,24,.82) 100%)}
-.hero .inner{position:relative;text-align:center;padding:7.5rem 1.5rem 3rem;align-self:center}
-.hero .seal{width:112px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));margin-bottom:1.6rem}
-.hero .eyebrow{color:var(--gold-l);margin-bottom:1rem}
-.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4.6rem);font-weight:300;letter-spacing:.02em;text-shadow:0 3px 24px rgba(0,0,0,.45)}
-.hero .tag{font-style:italic;font-weight:300;font-size:clamp(1.3rem,2.2vw,1.7rem);margin:1rem 0 1.6rem;color:#f3e7c9}
+.hero .inner{position:relative;text-align:center;padding:6.2rem 1.5rem 2.4rem;align-self:center}
+.hero .seal{width:78px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));margin-bottom:1rem}
+.hero .eyebrow{color:var(--gold-l);margin-bottom:.7rem}
+.hero h1{color:#fff;font-size:clamp(2.1rem,4.4vw,3.5rem);font-weight:300;letter-spacing:.02em;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.hero .tag{font-style:italic;font-weight:300;font-size:clamp(1.3rem,2.2vw,1.7rem);margin:.6rem 0 1.2rem;color:#f3e7c9}
 .btn{display:inline-block;padding:.85rem 2.2rem;border:1px solid var(--gold-l);color:#fff;text-decoration:none;font-size:.9rem;transition:background .2s}
 .btn:hover{background:rgba(220,194,122,.18)}
 .stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(220,194,122,.5);background:rgba(63,15,24,.55);backdrop-filter:blur(4px)}
@@ -107,7 +107,7 @@ footer .small+.small{margin-top:.6rem;font-family:'Cormorant Garamond',serif;let
  .split{grid-template-columns:1fr;gap:2.2rem}
  .plate.rev .split figure{order:0}
  .brand span{display:none}
- .hero .inner{padding-top:6rem}
+ .hero .inner{padding-top:5.4rem}
  .events li{grid-template-columns:70px 1fr;gap:1rem}
  section{padding:4rem 0}
  .levels{grid-template-columns:1fr}
