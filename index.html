@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>St. Josemaría Escrivá Academy</title><meta name="description" content="A Catholic homeschool academy, kindergarten through twelfth grade."><link rel="icon" href="crest.svg" type="image/svg+xml">
+<link rel="canonical" href="https://stjea.org/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="St. Josemaría Escrivá Academy"><meta property="og:title" content="St. Josemaría Escrivá Academy"><meta property="og:description" content="A Catholic homeschool academy, kindergarten through twelfth grade."><meta property="og:url" content="https://stjea.org/"><meta property="og:image" content="https://stjea.org/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="crest.svg" alt=""><span class="sc">St. Josemaría Escrivá Academy</span></a>
-<nav class="sc"><a href="index.html" class="on">Home</a><a href="about.html">About</a><a href="index.html#events">Events</a><a href="about.html#contact">Contact</a></nav>
+<button class="menu-btn sc" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="sc" id="site-nav"><a href="index.html" class="on">Home</a><a href="about.html">About</a><a href="academics.html">Academics</a><a href="faith.html">Faith Life</a><a href="admissions.html">Admissions</a><a href="calendar.html">Calendar</a><a href="about.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="hero">
@@ -69,22 +72,35 @@
 </div>
 </section>
 
+<section class="welcome explore">
+<div class="wrap narrow center">
+<p class="sc eyebrow">Explore the Academy</p>
+<h2>Mind, Heart and Soul</h2>
+<span class="fleuron" aria-hidden="true">&#10087;</span>
+</div>
+<div class="wrap pillars">
+<div><h3 class="sc"><a href="academics.html">Academics</a></h3><p>A classical course of study from first letters in kindergarten to college preparation in the upper grades.</p></div>
+<div><h3 class="sc"><a href="faith.html">Faith Life</a></h3><p>Daily prayer, the sacraments, service at the altar and the rhythm of the Church's year.</p></div>
+<div><h3 class="sc"><a href="admissions.html">Admissions</a></h3><p>How families join the Academy, from a first conversation to the first day of school.</p></div>
+</div>
+</section>
+
 <section class="events" id="events">
 <div class="wrap narrow">
 <p class="sc eyebrow center">Gatherings</p>
 <h2 class="center">Upcoming Events</h2>
 <div class="center"><span class="fleuron" aria-hidden="true">&#10087;</span></div>
-<!-- Example events: edit the dates and text below -->
-<ol class="list">
-<li><div class="when sc"><b>21</b><span>Nov<br>Sat</span></div><div><h3>Open House &amp; Information Evening</h3><p class="sc meta">6:30 PM</p><p>Meet our family of learners, see our curriculum, and ask questions about homeschooling with the Academy.</p></div></li>
-<li><div class="when sc"><b>8</b><span>Dec<br>Tue</span></div><div><h3>Feast of the Immaculate Conception</h3><p class="sc meta">Holy Day of Obligation</p><p>Mass together as a school, followed by the Consecration to Mary and a shared meal.</p></div></li>
-<li><div class="when sc"><b>18</b><span>Dec<br>Fri</span></div><div><h3>Advent Concert &amp; Christmas Program</h3><p class="sc meta">7:00 PM</p><p>An evening of carols, recitation and music by our students, followed by refreshments.</p></div></li>
-</ol>
+<ol class="list" data-events="3"></ol>
+<noscript><p class="note">See the <a href="calendar.html">full calendar</a>.</p></noscript>
+<p class="more"><a class="sc" href="calendar.html">See the full calendar &rarr;</a></p>
 </div>
 </section>
 <footer><div class="wrap">
 <img src="crest.svg" alt="" class="seal">
 <div class="sc motto">Fides &middot; Spes &middot; Caritas</div>
+<p class="sc small foot-nav"><a href="about.html">About</a> &middot; <a href="academics.html">Academics</a> &middot; <a href="faith.html">Faith Life</a> &middot; <a href="admissions.html">Admissions</a> &middot; <a href="calendar.html">Calendar</a></p>
 <p class="sc small">St. Josemaría Escrivá Academy &nbsp;&middot;&nbsp; A Catholic Homeschool, K&ndash;12 &nbsp;&middot;&nbsp; Est. 2012</p>
 <p class="small">&copy; 2026 St. Josemaría Escrivá Academy</p>
-</div></footer></body></html>
+</div></footer>
+<script src="events.js"></script><script src="site.js"></script>
+</body></html>
