@@ -45,8 +45,8 @@ a:hover{color:var(--burg-d);text-decoration-color:currentColor}
 header.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:1.1rem 0}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative}
 .brand{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:#fff;font-size:1rem;margin-right:1rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-/* The home hero already carries the seal and the name, so its header shows the menu alone */
-.home .brand{visibility:hidden}
+/* The home hero already spells out the name, so the home header shows the crest alone */
+.home .brand span{display:none}
 .brand:hover{color:#fff}
 .brand img{height:46px;width:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 nav{display:flex;gap:2rem}
