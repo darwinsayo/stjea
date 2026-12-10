@@ -41,3 +41,9 @@
     else ol.innerHTML = html;
   });
 })();
+
+// Respect reduced-motion: stop background videos and show their poster frame
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("video.bg").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+})();
