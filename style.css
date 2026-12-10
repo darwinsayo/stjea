@@ -154,3 +154,12 @@ footer a:hover{color:#fff}
 @media(max-width:860px){.gallery figure.tall{grid-row:span 1}}
 @media(max-width:860px){.gallery figure.full{grid-row:span 1}}
 .hero video.bg{object-position:center 62%}
+.band{position:relative;overflow:hidden;padding:7rem 0;color:#fff;text-align:center}
+.band .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.band .veil{position:absolute;inset:0;background:rgba(42,30,24,.35)}
+.band .inner{position:relative}
+.band .eyebrow{color:var(--gold-l)}
+.band blockquote{font-size:clamp(2rem,4vw,3rem);font-weight:300;font-style:italic;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.band cite{display:block;font-style:normal;font-size:.8rem;color:var(--gold-l);margin-top:1.2rem}
+.hero .bg.low{object-position:center 85%}
+.hero .bg.lower{object-position:center 92%}
