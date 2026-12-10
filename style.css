@@ -153,3 +153,4 @@ footer a:hover{color:#fff}
 .gallery figure.full img{object-position:center 65%}
 @media(max-width:860px){.gallery figure.tall{grid-row:span 1}}
 @media(max-width:860px){.gallery figure.full{grid-row:span 1}}
+.hero video.bg{object-position:center 62%}
