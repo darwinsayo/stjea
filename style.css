@@ -22,7 +22,8 @@ header.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:1.1rem 0}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;font-size:.95rem}
 .brand img{height:54px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-nav{display:flex;gap:1.8rem}
+nav{display:flex;gap:1.3rem}
+nav a,.brand span{white-space:nowrap}
 nav a{text-decoration:none;color:rgba(255,255,255,.85);font-size:.85rem;padding-bottom:.2rem;border-bottom:1px solid transparent}
 nav a:hover,nav a.on{color:#fff;border-color:var(--gold-l)}
 
@@ -79,13 +80,55 @@ footer .motto{color:var(--gold-l);font-size:1rem;margin-bottom:1rem}
 footer .small{font-size:.8rem;color:#cdbb8e}
 footer .small+.small{margin-top:.6rem;font-family:'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;font-size:.95rem}
 
+.menu-btn{display:none;background:none;border:1px solid rgba(220,194,122,.6);color:#fff;font:inherit;font-size:.8rem;padding:.4rem .9rem;cursor:pointer}
+
+/* Inner pages */
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4rem 3rem;margin-top:3rem}
+.levels h3{color:var(--burg);font-size:.95rem;margin-bottom:.2rem}
+.levels .grades{font-size:.72rem;color:var(--gold);margin-bottom:.7rem;padding-bottom:.7rem;border-bottom:1px solid var(--rule)}
+.levels p{font-size:1.15rem}
+.steps{list-style:none;padding:0;margin-top:2.4rem;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:70px 1fr;gap:1.4rem;padding:1.6rem 0;border-top:1px solid var(--rule)}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(step,upper-roman);font-weight:300;font-size:2.4rem;line-height:1;color:var(--burg);text-align:center}
+.steps h3{color:var(--burg-d);font-size:1.4rem;margin-bottom:.3rem}
+.cta{background:var(--burg-d);color:var(--cream);text-align:center}
+.cta h2{color:#fff}
+.cta .lead{color:#f3e7c9}
+.cta .btn{margin-top:1.8rem}
+.month{font-size:.85rem;color:var(--burg);margin:3rem 0 0;padding-bottom:.5rem}
+.month:first-of-type{margin-top:1rem}
+.events .more{text-align:center;margin-top:2.4rem}
+.events .more a{font-size:.82rem;text-decoration:none;border-bottom:1px solid var(--gold)}
+.note{font-size:1rem;font-style:italic;color:#6b5a4c;text-align:center;margin-top:2rem}
+
 @media(max-width:860px){
  .welcome .pillars{grid-template-columns:1fr;gap:2rem}
  .split{grid-template-columns:1fr;gap:2.2rem}
  .plate.rev .split figure{order:0}
  .brand span{display:none}
- nav{gap:1rem} nav a{font-size:.75rem}
  .hero .inner{padding-top:6rem}
  .events li{grid-template-columns:70px 1fr;gap:1rem}
  section{padding:4rem 0}
+ .levels{grid-template-columns:1fr}
+ .steps li{grid-template-columns:48px 1fr;gap:1rem}
 }
+@media(max-width:1180px){
+ .menu-btn{display:block}
+ header.top nav{display:none;position:absolute;top:100%;right:1rem;left:1rem;flex-direction:column;gap:0;background:var(--burg-d);border:1px solid var(--gold);padding:.6rem 1.2rem;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+ header.top nav.open{display:flex}
+ header.top nav a{font-size:.9rem;padding:.7rem 0;border-bottom:1px solid rgba(220,194,122,.25)}
+ header.top nav a:last-child{border-bottom:0}
+ header.top nav a.on{border-color:rgba(220,194,122,.25);color:var(--gold-l)}
+ header.top .wrap{position:relative}
+}
+@media(max-width:520px){
+ .stats span{font-size:.6rem;letter-spacing:.1em}
+ body{font-size:1.18rem}
+}
+.pillars h3 a{color:inherit;text-decoration:none}
+.pillars h3 a:hover{color:var(--gold)}
+.explore{background:var(--paper);border-top:1px solid var(--rule)}
+footer a{color:var(--gold-l);text-decoration:none}
+footer a:hover{color:#fff}
+.foot-nav{margin-bottom:1rem}
