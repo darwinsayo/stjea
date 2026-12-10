@@ -1,10 +1,17 @@
 // Mobile menu
 (function () {
-  var btn = document.querySelector(".menu-btn"), nav = document.querySelector("header.top nav");
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
   if (!btn || !nav) return;
-  btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
+  function set(open) {
+    nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) set(false);
   });
 })();
 
@@ -16,6 +23,7 @@
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var WEEKDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
   var upcoming = window.EVENTS.map(function (e) {
     var p = e.date.split("-"); return Object.assign({ d: new Date(+p[0], p[1] - 1, +p[2]) }, e);
@@ -26,6 +34,7 @@
     var grouped = ol.hasAttribute("data-by-month");
     var items = upcoming.slice(0, n);
     if (!items.length) { ol.outerHTML = '<p class="note">New events will be posted soon.</p>'; return; }
+    var h = grouped ? "h4" : "h3";
     var html = "", lastKey = "";
     items.forEach(function (e) {
       var key = e.d.getFullYear() + "-" + e.d.getMonth();
@@ -34,16 +43,30 @@
         html += '<h3 class="month sc">' + MONTH[e.d.getMonth()] + " " + e.d.getFullYear() + '</h3><ol class="list">';
         lastKey = key;
       }
-      html += '<li><div class="when sc"><b>' + e.d.getDate() + "</b><span>" + MON[e.d.getMonth()] + "<br>" + DAY[e.d.getDay()] +
-        "</span></div><div><h3>" + esc(e.title) + '</h3><p class="sc meta">' + esc(e.time) + "</p><p>" + esc(e.text) + "</p></div></li>";
+      // Screen readers get the full date; the large numeral block is for sighted readers.
+      var spoken = WEEKDAY[e.d.getDay()] + ", " + MONTH[e.d.getMonth()] + " " + e.d.getDate() + ", " + e.d.getFullYear();
+      html += '<li><time class="when sc" datetime="' + esc(e.date) + '" aria-label="' + spoken + '"><b>' + e.d.getDate() + "</b><span>" +
+        MON[e.d.getMonth()] + "<br>" + DAY[e.d.getDay()] + "</span></time><div><" + h + ">" + esc(e.title) + "</" + h +
+        '><p class="sc meta">' + esc(e.time) + "</p><p>" + esc(e.text) + "</p></div></li>";
     });
     if (grouped) { var wrap = document.createElement("div"); wrap.innerHTML = html + "</ol>"; ol.replaceWith.apply(ol, Array.from(wrap.childNodes)); }
     else ol.innerHTML = html;
   });
 })();
 
-// Respect reduced-motion: stop background videos and show their poster frame
+// Background video: stays paused for visitors who prefer reduced motion, and anyone can pause it.
 (function () {
-  if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll("video.bg").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+  var v = document.querySelector("video.bg"), btn = document.querySelector(".video-toggle");
+  if (!v) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { v.removeAttribute("autoplay"); v.pause(); }
+  if (!btn) return;
+  function show() {
+    btn.textContent = v.paused ? "Play video" : "Pause video";
+    btn.setAttribute("aria-pressed", v.paused ? "true" : "false");
+  }
+  btn.hidden = false;
+  btn.addEventListener("click", function () { if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener("play", show); v.addEventListener("pause", show);
+  show();
 })();
