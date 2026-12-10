@@ -1,4 +1,14 @@
 /*
+  Academy news. To add a story, copy one line and change it. The newest three show on the home page.
+  date: YYYY-MM-DD (the day it happened). Stories dated in the future wait until that day.
+*/
+window.NEWS = [
+  { date: "2026-12-06", title: "Advent Wreaths Blessed", text: "Families brought their Advent wreaths to be blessed, and the students sang O Come, O Come, Emmanuel to open the season." },
+  { date: "2026-11-14", title: "The Workshop Deck Is Finished", text: "Upper school students finished the new deck behind the workshop, from measuring the first board to the last coat of stain." },
+  { date: "2026-10-30", title: "Harvest Day in the Pavilion", text: "Older students helped the younger carve pumpkins, and the day closed with a harvest supper and night prayers by the fire." }
+];
+
+/*
   Academy calendar. To add an event, copy one line and change it.
   date: YYYY-MM-DD. time: a clock time or a short note (shown in small caps).
   Events disappear from the site by themselves the day after they happen.

@@ -34,7 +34,7 @@
     var grouped = ol.hasAttribute("data-by-month");
     var items = upcoming.slice(0, n);
     if (!items.length) { ol.outerHTML = '<p class="note">New events will be posted soon.</p>'; return; }
-    var h = grouped ? "h4" : "h3";
+    var h = "h" + (ol.getAttribute("data-level") || (grouped ? "4" : "3"));
     var html = "", lastKey = "";
     items.forEach(function (e) {
       var key = e.d.getFullYear() + "-" + e.d.getMonth();
@@ -51,6 +51,26 @@
     });
     if (grouped) { var wrap = document.createElement("div"); wrap.innerHTML = html + "</ol>"; ol.replaceWith.apply(ol, Array.from(wrap.childNodes)); }
     else ol.innerHTML = html;
+  });
+})();
+
+// News: fill <ul data-news="N"> with the newest stories from events.js
+(function () {
+  var lists = document.querySelectorAll("[data-news]");
+  if (!lists.length || !window.NEWS) return;
+  var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+  var items = window.NEWS.map(function (e) {
+    var p = e.date.split("-"); return Object.assign({ d: new Date(+p[0], p[1] - 1, +p[2]) }, e);
+  }).filter(function (e) { return e.d <= today; }).sort(function (a, b) { return b.d - a.d; });
+  lists.forEach(function (ul) {
+    var n = parseInt(ul.getAttribute("data-news"), 10) || items.length;
+    if (!items.length) { ul.outerHTML = '<p class="note">News will be posted soon.</p>'; return; }
+    ul.innerHTML = items.slice(0, n).map(function (e) {
+      return '<li><time class="sc meta" datetime="' + esc(e.date) + '">' + MONTH[e.d.getMonth()] + " " + e.d.getDate() + ", " + e.d.getFullYear() +
+        "</time><h4>" + esc(e.title) + "</h4><p>" + esc(e.text) + "</p></li>";
+    }).join("");
   });
 })();
 
