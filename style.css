@@ -48,7 +48,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 /* The home hero already spells out the name, so the home header shows the crest alone */
 .home .brand span{display:none}
 .brand:hover{color:#fff}
-.brand img{height:46px;width:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand img{height:54px;width:54px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 nav{display:flex;gap:2rem}
 nav a,.brand span{white-space:nowrap}
 nav a{text-decoration:none;color:rgba(255,255,255,.9);font-size:.92rem;padding:.35rem 0 .2rem;border-bottom:1px solid transparent;text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -65,7 +65,7 @@ nav a:hover,nav a[aria-current]{color:#fff;border-color:var(--gold-l)}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,15,24,.74) 0%,rgba(63,15,24,.42) 48%,rgba(63,15,24,.84) 100%)}
 .hero .inner{position:relative;text-align:center;padding:6.4rem 1.5rem 2.6rem;align-self:center}
 .hero.short .inner{padding-bottom:3rem}
-.hero .seal{width:84px;height:84px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));margin-bottom:.9rem}
+.hero .seal{width:120px;height:120px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));margin-bottom:.9rem}
 .hero .eyebrow{color:var(--gold-l);margin-bottom:.6rem;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.9rem);font-weight:300;letter-spacing:.015em;line-height:1.06;text-shadow:0 3px 24px rgba(0,0,0,.5)}
 .hero .tag{font-style:italic;font-weight:300;font-size:clamp(1.35rem,2.2vw,1.75rem);margin:.7rem 0 1.4rem;color:#f6ecd2;text-shadow:0 1px 12px rgba(0,0,0,.55)}
@@ -168,7 +168,7 @@ main>section.band{padding:7rem 0}
 
 footer{background:var(--burg-d);color:#e6d7ae;text-align:center;padding:3.5rem 1rem 2.6rem;border-top:4px solid var(--gold)}
 .cta+footer,main:has(>.cta:last-child)+footer{border-top:1px solid rgba(220,194,122,.4)}
-footer .seal{height:104px;width:104px;margin-bottom:1rem}
+footer .seal{height:132px;width:132px;margin-bottom:1rem}
 footer .motto{color:var(--gold-l);font-size:1.15rem;margin-bottom:1.3rem}
 footer a{color:var(--gold-l);text-decoration:none;display:inline-block;padding:.35rem .1rem}
 footer a:hover{color:#fff}
@@ -221,5 +221,6 @@ footer .legal{font-size:1rem;color:#d8c79b;margin-top:.5rem}
  .hero .bg,.hero .veil,.band .bg,.band .veil{display:none}
  .hero,.band,footer{background:none;color:#000}
  .hero h1,.band blockquote{color:#000;text-shadow:none}
+ .seal,.brand img{content:url(/crest-burgundy.svg);filter:none}
  main>section{padding:1.5rem 0}
 }
